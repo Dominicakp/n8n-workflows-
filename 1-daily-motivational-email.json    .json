@@ -1,0 +1,76 @@
+{
+  "name": "Daily Motivational Mail",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 2,
+              "triggerAtMinute": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8c42ee9d-545e-4ae7-b588-f69371054f73",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "dominicakp324@gmail.com",
+        "subject": "Your Daily Motivation",
+        "message": "=Good morning and Happy {{ $json['Day of week'] }}!   \n\nToday's mindset: \"The only way to do great work is to love what you do.\" – Steve Jobs  You got this.\nGo crush it.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "9be82e65-cd64-4e67-bd62-3404f22fd285",
+      "name": "Send a message",
+      "webhookId": "809b7bd9-c2cc-4045-bd7f-a5f659128316",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "a9s7UvMWPVNDQRVT",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6be20f44-76f2-473c-b9dc-f221af871a84",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f4ac56ed27b92e59caedd68848617667daa28cf3103c3a07f270510923ae38b4"
+  },
+  "id": "kzfO2YTiDD22q3eA",
+  "tags": []
+}
